@@ -50,7 +50,7 @@
 
   // ================================================================== 1. THE IDEA
   const PLAYERS = [
-    { id: 4, role: "Centre-back", did: "won the ball back", x: 56, y: 55, color: "#8ab4f8" },
+    { id: 4, role: "Center back", did: "won the ball back", x: 56, y: 55, color: "#8ab4f8" },
     { id: 8, role: "Midfielder", did: "carried it forward", x: 76, y: 45, color: "#9fd3a8" },
     { id: 10, role: "Playmaker", did: "played the key pass", x: 93, y: 27, color: "#f2f6ef" },
     { id: 9, role: "Striker", did: "scored", x: 106, y: 44, color: "#e7c35a" },
@@ -142,7 +142,7 @@
         <span class="val">${label}</span></li>`;
     }).join("");
     $("credit-note").innerHTML = view === "sheet"
-      ? "The scoresheet only counts the last two touches. The centre-back and the midfielder who started the attack get <b>nothing</b>."
+      ? "The scoresheet only counts the last two touches. The center back and the midfielder who started the attack get <b>nothing</b>."
       : `Our model asks: how likely was this possession to end in a shot? Every player who took part gets that chance as credit (here <b>${CHANCE.toFixed(2)}</b>, an illustrative value). Added up over every possession of a season, it shows who keeps creating danger, not just who finishes it.`;
   }
   document.querySelectorAll("#credit-toggle button").forEach((b) => b.addEventListener("click", () => { view = b.dataset.view; renderCredit(); }));
