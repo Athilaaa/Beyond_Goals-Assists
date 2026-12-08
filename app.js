@@ -91,11 +91,9 @@
   const ball = svgEl("circle", { class: "ball", r: 0.9, cx: pts[0][0], cy: pts[0][1] }, svg);
   const net = svgEl("rect", { class: "net-flash", x: 117.5, y: 36, width: 2.5, height: 10, rx: 0.4 }, svg);
   const setActive = (id) => Object.entries(plG).forEach(([k, g]) => g.classList.toggle("active", String(k) === String(id)));
-  if (reduceMotion) {
-    segs.forEach((s) => (s.p.style.strokeDashoffset = 0));
-  } else {
+  {  // always loops: this animation is the explanation of the idea
     // timeline: hold on the ball-winner, then each pass travels and the line is drawn behind the ball
-    const TRAVEL = [950, 1000, 900, 600], HOLD = 450, END = 1500, FADE = 500;
+    const TRAVEL = [950, 1000, 900, 600], HOLD = 450, END = 900, FADE = 400;
     const steps = [];
     let t = 600;
     segs.forEach((s, i) => { steps.push({ i, start: t, dur: TRAVEL[i] }); t += TRAVEL[i] + (i < segs.length - 1 ? HOLD : 0); });
