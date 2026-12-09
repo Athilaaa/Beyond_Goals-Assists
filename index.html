@@ -44,9 +44,9 @@
     <nav aria-label="Sections">
       <ul class="nav-links">
         <li><a href="#chance">The idea</a></li>
-        <li><a href="#squad">Hidden gems</a></li>
-        <li><a href="#desk">Findings</a></li>
         <li><a href="#model">The model</a></li>
+        <li><a href="#desk">Findings</a></li>
+        <li><a href="#squad">Hidden gems</a></li>
       </ul>
     </nav>
     <a class="btn btn-solid topbar-cta" href="#squad">Meet the hidden gems</a>
@@ -120,27 +120,39 @@
       </div>
     </section>
 
-    <!-- ============================================================ HIDDEN GEMS: player cards -->
-    <section class="section squad" id="squad" aria-labelledby="squad-title">
+    <!-- ============================================================ MODEL: match stats -->
+    <section class="section model" id="model" aria-labelledby="model-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="tag">Hidden gems</p>
-          <h2 id="squad-title">The squad the scoresheet missed</h2>
-          <p class="lede">The model's best eleven: players far more involved in dangerous attacks than their position's average, with few goals or assists. Tap a player to see their card.</p>
-          <p class="sample-note" id="squad-note" hidden>Example players until the final notebook run.</p>
+          <p class="tag">The model</p>
+          <h2 id="model-title">Model vs. model: full-time stats</h2>
+          <p class="lede">Two Spark MLlib models learned to predict whether an attack ends in a shot, using only what happened before any shot. Here is how the model works, and how the two did on matches neither had seen.</p>
         </header>
-        <div class="seg" role="group" aria-label="Competition group" id="f-gender">
-          <button type="button" aria-pressed="true" data-v="all">All</button>
-          <button type="button" aria-pressed="false" data-v="male">Men</button>
-          <button type="button" aria-pressed="false" data-v="female">Women</button>
+
+        <ol class="how-steps" aria-label="How the model works">
+          <li><b>Turn each attack into clues</b><span>741,733 attacks, 30 clues each: where and how it started, passes, carries, pressure and who took part. Only events before any shot count.</span></li>
+          <li><b>Learn, then test on new matches</b><span>Trained on about 80% of matches and tested on the other 20%, which it never saw, so it cannot memorize a game.</span></li>
+          <li><b>Predict the chance of a shot</b><span>Every attack gets a probability, for example 0.34 means a 34% chance that it ends in a shot.</span></li>
+          <li><b>Share the credit</b><span>Every player in the attack earns that probability. Added up per 90 minutes and compared within position, it becomes the Hidden gems rating.</span></li>
+        </ol>
+
+        <div class="panel match">
+          <div class="match-head">
+            <div class="side"><span class="crest home">GBT</span><b>Gradient-boosted trees</b><span class="sub">Our model</span></div>
+            <div class="score"><span id="score-home">4</span><i>–</i><span id="score-away">1</span><small>Full time</small></div>
+            <div class="side away"><span class="crest away-c">LR</span><b>Logistic regression</b><span class="sub">Simple model</span></div>
+          </div>
+          <ul class="stat-rows" id="stat-rows"></ul>
+          <p class="match-note">Scores are out of 100 (AUC and PR-AUC × 100). For honest percentages, lower is better: it is the average gap between predicted and real shot rates.</p>
         </div>
-        <div class="squad-stage">
-          <div class="formation-wrap"><div class="formation" id="formation"></div></div>
-          <div class="card-slot" id="card-slot" aria-live="polite"></div>
+
+        <div class="clue-row">
+          <h3>What the model pays attention to</h3>
+          <ol class="clues" id="clues"></ol>
         </div>
-        <div class="bench" id="bench" aria-label="More hidden gems"></div>
       </div>
     </section>
+
     <!-- ============================================================ FINDINGS -->
     <section class="section desk" id="desk" aria-labelledby="desk-title">
       <div class="wrap">
@@ -149,13 +161,6 @@
           <h2 id="desk-title">What turns an attack into a shot?</h2>
           <p class="lede">Our strongest findings from about 747,000 attacks in 3,926 matches. Click, drag and switch views.</p>
         </header>
-
-        <dl class="kpis">
-          <div><dt>Attacks that end in a shot</dt><dd>12.0%</dd></div>
-          <div class="hl"><dt>From a corner</dt><dd>37.2%</dd></div>
-          <div><dt>Under heavy pressure</dt><dd class="warm">2.1%</dd></div>
-          <div><dt>Men and women, the same rate</dt><dd>12.0%</dd></div>
-        </dl>
 
         <div class="eda-grid">
           <article class="panel eda wide" aria-labelledby="e-start-t">
@@ -185,7 +190,7 @@
             </div>
           </article>
 
-          <article class="panel eda wide" aria-labelledby="e-score-t">
+          <article class="panel eda" aria-labelledby="e-score-t">
             <div class="card-head"><h3 id="e-score-t">Does the scoreline change the attack?</h3><p>Score at the start of the attack, from the attacking team's point of view. Click a bar.</p></div>
             <div class="seg" role="group" aria-label="Measure" id="e-score-toggle">
               <button type="button" aria-pressed="true" data-m="rate">How often they shoot</button>
@@ -221,47 +226,31 @@
             <div class="pairs" id="e-pos"></div>
             <div class="legend"><span><i class="dot muted"></i>No shot</span><span><i class="dot"></i>Ended in a shot</span></div>
           </article>
-
-          <article class="panel eda" aria-labelledby="e-role-t">
-            <div class="card-head"><h3 id="e-role-t">Every position has a different job</h3><p>Median actions per 90 minutes, 6,878 players.</p></div>
-            <div class="seg" role="group" aria-label="Action" id="e-role-toggle">
-              <button type="button" aria-pressed="true" data-m="passes">Passes</button>
-              <button type="button" aria-pressed="false" data-m="carries">Carries</button>
-              <button type="button" aria-pressed="false" data-m="pressures">Pressures</button>
-            </div>
-            <div class="bars" id="e-role"></div>
-            <p class="note">That is why players are only compared with others in the same position.</p>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================ MODEL: match stats -->
-    <section class="section model" id="model" aria-labelledby="model-title">
+    <!-- ============================================================ HIDDEN GEMS: player cards -->
+    <section class="section squad" id="squad" aria-labelledby="squad-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="tag">The model</p>
-          <h2 id="model-title">Model vs. model: full-time stats</h2>
-          <p class="lede">Two Spark MLlib models tried to guess, from the start of each attack, whether it would end in a shot. Here is how they did on matches neither had seen.</p>
+          <p class="tag">Hidden gems</p>
+          <h2 id="squad-title">The squad the scoresheet missed</h2>
+          <p class="lede">The model's best eleven: players far more involved in dangerous attacks than their position's average, with few goals or assists. Tap a player to see their card.</p>
+          <p class="sample-note" id="squad-note" hidden>Example players until the final notebook run.</p>
         </header>
-
-        <div class="panel match">
-          <div class="match-head">
-            <div class="side"><span class="crest home">GBT</span><b>Gradient-boosted trees</b><span class="sub">Our model</span></div>
-            <div class="score"><span id="score-home">4</span><i>–</i><span id="score-away">1</span><small>Full time</small></div>
-            <div class="side away"><span class="crest away-c">LR</span><b>Logistic regression</b><span class="sub">Simple model</span></div>
-          </div>
-          <ul class="stat-rows" id="stat-rows"></ul>
-          <p class="match-note">Scores are out of 100 (AUC and PR-AUC × 100). For honest percentages, lower is better: it is the average gap between predicted and real shot rates.</p>
+        <div class="seg" role="group" aria-label="Competition group" id="f-gender">
+          <button type="button" aria-pressed="true" data-v="all">All</button>
+          <button type="button" aria-pressed="false" data-v="male">Men</button>
+          <button type="button" aria-pressed="false" data-v="female">Women</button>
         </div>
-
-        <div class="clue-row">
-          <h3>What the model pays attention to</h3>
-          <ol class="clues" id="clues"></ol>
+        <div class="squad-stage">
+          <div class="formation-wrap"><div class="formation" id="formation"></div></div>
+          <div class="card-slot" id="card-slot" aria-live="polite"></div>
         </div>
+        <div class="bench" id="bench" aria-label="More hidden gems"></div>
       </div>
     </section>
-
   </main>
 
   <footer class="footer">

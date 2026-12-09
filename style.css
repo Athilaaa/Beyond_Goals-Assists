@@ -217,6 +217,8 @@ h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.005em; }
 .eda.wide { grid-column: 1 / -1; }
 .eda-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); gap: 28px; align-items: end; }
 @media (max-width: 860px) { .eda-grid { grid-template-columns: 1fr; } .eda-body { grid-template-columns: 1fr; } }
+.eda:not(.wide) .eda-body { grid-template-columns: 1fr; gap: 18px; }
+.eda:not(.wide) .vbars { height: 220px; }
 .vbars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; height: 260px; }
 .vbars.small { height: 210px; }
 .vbar { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; align-items: end; background: none; border: 0; padding: 0; text-align: center; cursor: pointer; min-width: 0; }
@@ -277,6 +279,14 @@ input[type="range"] { width: 100%; accent-color: var(--gold); height: 28px; curs
 .hbar .v { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* model: match stats */
+.how-steps { list-style: none; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: hs; }
+.how-steps li { position: relative; padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+.how-steps li::before { counter-increment: hs; content: counter(hs); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #1d1a0e; font-weight: 700; font-size: .85rem; margin-bottom: 12px; }
+.how-steps li:not(:last-child)::after { content: ""; position: absolute; top: 31px; right: -13px; width: 14px; height: 1px; background: var(--line-2); }
+.how-steps b { display: block; font-weight: 600; margin-bottom: 6px; }
+.how-steps span { color: var(--mute); font-size: .88rem; line-height: 1.5; }
+@media (max-width: 900px) { .how-steps { grid-template-columns: 1fr 1fr; } .how-steps li::after { display: none; } }
+@media (max-width: 520px) { .how-steps { grid-template-columns: 1fr; } }
 .match { padding: 0; }
 .match-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 24px 28px; border-bottom: 1px solid var(--line); }
 .side { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }

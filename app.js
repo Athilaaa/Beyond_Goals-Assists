@@ -39,7 +39,7 @@
       if (en.isIntersecting) navLinks.forEach((a) => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + en.target.id)));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["chance", "squad", "desk", "model"].forEach((id) => spy.observe($(id)));
+  ["chance", "model", "desk", "squad"].forEach((id) => spy.observe($(id)));
 
   function svgEl(tag, attrs, parent) {
     const el = document.createElementNS(SVGNS, tag);
@@ -237,22 +237,6 @@
       <div class="pair-bar"><span style="width:${r.shot}%"></span><em>${fmt(r.shot, 1)}%</em></div>
     </div>`;
   }).join("");
-
-  // Q1: roles
-  let roleM = "passes";
-  function renderRoles() {
-    const r = P.roles[roleM];
-    const max = Math.max(...Object.values(r));
-    $("e-role").innerHTML = Object.entries(r).map(([pos, v]) => `
-      <div class="hbar"><span>${pos}</span><span class="track"><span class="fill${v === max ? "" : " alt"}" style="width:${(v / max) * 100}%"></span></span><span class="v">${fmt(v, 1)}</span></div>`).join("");
-  }
-  $("e-role-toggle").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-m]"); if (!b) return;
-    roleM = b.dataset.m;
-    $("e-role-toggle").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    renderRoles();
-  });
-  renderRoles();
 
   // ------------------------------------------------------------------ pitch: shot rate by start square (from the notebook's Appendix B export)
   const STARTS = {
