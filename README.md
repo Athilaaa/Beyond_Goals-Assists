@@ -1,21 +1,12 @@
 # Beyond Goals and Assists: Exploring Soccer Player Contributions
 
 **QST843 Big Data Analytics for Business, Fall 2026, Team 5**
+Athila Koli, Allison Kramer, Xiaoyan Wang, Michael Lee, Yashaswini Reddy Vari
 
 **Live website:** https://beyond-goals-and-assists.vercel.app
 
 Goals and assists only credit the last one or two touches of an attack, so defenders and midfielders who start and build chances go unnoticed. We used **13.7 million StatsBomb events** and **PySpark on Google Cloud Dataproc** to study what makes an attack dangerous, trained **Spark MLlib** models to predict whether a possession ends in a shot, and gave credit to every player who took part. The result is a way to find players whose value the scoresheet hides.
 
-![Where the attack starts decides how often it ends in a shot](images/eda_pitch_shot_rate.png)
-
-## Contributors
-
-- Allison Kramer
-- Athila Koli
-- Xiaoyan Wang
-- Yiheng Chen
-- Michael Lee
-- Yashaswini Reddy Vari
 
 ## Notebook
 
